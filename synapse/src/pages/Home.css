@@ -1,0 +1,86 @@
+.screen {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    color: white;
+}
+
+.screen.easy {
+    color: linear-gradient(black, #074f13);
+}
+
+.screen.normal {
+    color: linear-gradient(black, #4f3907);
+}
+
+.screen.hard {
+    color: linear-gradient(black, #4f070b);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.number {
+    color: #000000;
+}
+
+.smalllogo {
+    font-size: larger;
+}
+
+
+.biglogo {
+    font-size: large;
+}
+
+.orange-text {
+    color: #b44800;
+}
+
+.red-text {
+    color: #76131d;
+}
+
+.middle {
+    text-align: center;
+}
+
+.tagline {
+
+}
+
+.label {
+
+}
+
+.words {
+
+}
+
+.bignumber {
+
+}
+
+.hops {
+
+}
+
+.time {
+
+}
+
+.bottom {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+}
+
+.diffculty-pill {
+
+}
