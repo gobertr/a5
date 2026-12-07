@@ -24,6 +24,7 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 * Datamuse api page (https://www.datamuse.com/api/)
 * A3 spotify api hookup for reference
 * Ionic start docs (https://ionicframework.com/docs/cli/commands/start)
+* seedable random number generator found online (https://github.com/cprosche/mulberry32)
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
 
