@@ -21,7 +21,9 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
 
-
+* Datamuse api page (https://www.datamuse.com/api/)
+* A3 spotify api hookup for reference
+* Ionic start docs (https://ionicframework.com/docs/cli/commands/start)
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
 
