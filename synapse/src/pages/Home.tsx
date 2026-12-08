@@ -19,22 +19,22 @@ function Home() {
   const navigate = useNavigate();
 
   function startDaily() {
-    setLoading(true);
+    //setLoading(true);
     getDailyPuzzle().then((puzzle) => {
       navigate('/game', { state: { puzzle: puzzle } });
     }).catch(() => setLoading(false));
-
-  function startRandom() {
-    setLoading(true);
-    let mode = difficulty;
-    if (mode === 'normal') {
-      mode = 'medium';
-    }
-    getUnlimitedPuzzle(mode as Difficulty).then((puzzle) => {
-      navigate('/game', { state: { puzzle: puzzle } });
-    }).catch(() => setLoading(false));
-    
   }
+
+function startRandom() {
+  //setLoading(true);
+  let mode = difficulty;
+  if (mode === 'normal') {
+    mode = 'medium';
+  }
+  getUnlimitedPuzzle(mode as Difficulty).then((puzzle) => {
+    navigate('/game', { state: { puzzle: puzzle } });
+  }).catch(() => setLoading(false));
+  
 }
 
   return(
@@ -78,7 +78,7 @@ function Home() {
           <div className='bottom'>
             {played ? ( <div className="playbutton hidden">Play</div> ) : ( <button className="playbutton" onClick={startDaily} disabled={loading}>Play</button> )}
 
-            <button className="randombutton"  onClick={startDaily} disabled={loading}>Random Game</button>
+            <button className="randombutton"  onClick={startRandom} disabled={loading}>Random Game</button>
 
             <div className='difficulty-pill'>
               <button className={difficulty === 'easy' ? 'choice selected' : 'choice'} onClick={() => setDifficulty('easy')}>Easy</button>
