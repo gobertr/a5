@@ -48,7 +48,7 @@ None.
 ### Part 1: Styling
 7. In a couple of sentences, describe what **styling** you applied to your app to differentiate it from your framework's default components. Make sure to point out your colors, font, and other CSS property.
 
-We changed the colors of almost every object in both pages to use a light orange color for the play buttons and other elements, and used green, yellow, and red color schemes on the easy, normal, and hard difficulties, respectively, to signify a change in the intensity of the game and to make it clear to the player at a glance which difficulty they were viewing. We also made several other changes to make the UI look nicer, such as rounding the corners of the buttons, changing text color, 
+We changed the colors of every object in both pages to use a light orange color for the play buttons and other elements, and used green, yellow, and red color schemes on the easy, normal, and hard difficulties, respectively, to signify a change in the intensity of the game and to make it clear to the player at a glance which difficulty they were viewing. We also made several other changes to make the UI look nicer, such as rounding the corners of the buttons, changing text color, and using high-contrast colors for the buttons to make them stand out. 
 
 ### Part 2: Basic features
 In a couple of sentences each, describe your app's ...
@@ -74,3 +74,5 @@ We used the DataMuse API to fetch all of the words used, along with their synony
 12. In about a paragraph, describe the design or accessibility principle that your app demonstrates, making sure to justify both **WHY that principle mattered** to prioritize for your app specifically, and HOW that principle is demonstrated in your app's functionality.
 
 The app places the main buttons near the bottom of the screen, making it easy for mobile users to tap with their thumbs. The app also uses high-contrast color schemes, a consistent font, visual hierarchy that emphasizes the most important information and interactions, and made the app work with as few buttons as possible so the game is easy to understand, but the player is able to see more detail by hovering over words or checking their path at the bottom of the screen during the game. The visual elements are large, easy to read, and evenly spaced out, making it easy to understand the purpose of each part of the screen. 
+
+In terms of responsiveness, the web app places all of the important parts in a column in the center of the screen, making it extremely mobile-friendly while still allowing it to work and look good on larger screen sizes. The text is also designed to wrap in a way that doesn't look like it was just jammed into a small screen. 
