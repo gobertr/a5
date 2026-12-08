@@ -42,6 +42,11 @@
     color: #971b28;
 }
 
+.goal-text {
+    font-size: 20px;
+    color: #cfc6c4;
+}
+
 .middle {
     text-align: center;
 }
@@ -105,6 +110,10 @@
     flex-direction: column;
     text-align: center;
     align-items: center;
+}
+
+button {
+    font-family: inherit;
 }
 
 .playbutton {

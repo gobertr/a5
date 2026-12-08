@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
   IonAlert,
   IonButton,
@@ -17,11 +17,12 @@ import type { Puzzle } from '../services/puzzle';
 import { getNextWords, getDefinitions } from '../services/datamuse';
 import WordTile from '../components/WordTile';
 
+import './Game.css';
+import './Home.css';
+
 // game board
 const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
-  // every word visited in order
   const [path, setPath] = useState<string[]>([puzzle.start]);
-  // words we can step back through
   const [trail, setTrail] = useState<string[]>([puzzle.start]);
   const [options, setOptions] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
@@ -32,7 +33,21 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
   const current = path[path.length - 1];
   const hops = path.length - 1;
   const won = current === puzzle.goal;
+
   const canGoBack = trail.length > 1 && !won;
+
+  const navigate = useNavigate();
+  const [startTime] = useState(Date.now());
+
+  const [endTime, setEndTime] = useState(0);
+
+useEffect(() => {
+  if (won) {
+    setEndTime(Date.now());
+  }
+}, [won]);
+
+
 
   // load word definition
   useEffect(() => {
@@ -96,7 +111,7 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
     const sorted = [...words].sort();
     return (
       <div>
-        <h3>{title}</h3>
+        <h3 className="grouptitle">{title}</h3>
         {sorted.map((word) => (
           <WordTile
             key={word}
@@ -109,21 +124,59 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
     );
   }
 
+  function formatTime(ms: number) {
+    const totalSeconds = Math.floor(ms / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    const hundredths = Math.floor((ms % 1000) / 10);
+    return minutes + ':' + String(seconds).padStart(2, '0') + '.' + String(hundredths).padStart(2, '0');
+  }
+
+  let goalText = 'right on the goal';
+  if (hops > puzzle.par) {
+    goalText = (hops - puzzle.par) + ' above the goal';
+  }
+  if (hops < puzzle.par) {
+    goalText = (puzzle.par - hops) + ' below the goal';
+  }
+
+  function goToWin() {
+  let mode = 'normal';
+  if (puzzle.par === 3) {
+    mode = 'easy';
+  }
+  if (puzzle.par === 7) {
+    mode = 'hard';
+  }
+  localStorage.setItem(
+    'result-' + mode,
+    JSON.stringify({
+      date: new Date().toDateString(),
+      start: puzzle.start,
+      goal: puzzle.goal,
+      hops: hops,
+      goalText: goalText,
+      time: formatTime(endTime - startTime),
+    })
+  );
+  navigate('/home', { replace: true });
+}
+
   return (
     <IonPage>
       {/* top hud */}
-      <IonHeader>
-        <IonToolbar>
-          <IonGrid>
+      <IonHeader className='game-header'>
+        <IonToolbar className='game-toolbar'>
+          <IonGrid className='game-grid'>
             <IonRow className="ion-align-items-center">
               <IonCol>
-                <strong>{puzzle.start}</strong>
+                <strong className="startword">{puzzle.start}</strong>
               </IonCol>
               <IonCol className="ion-text-center">
-                Hops {hops} / Par {puzzle.par}
+                to
               </IonCol>
               <IonCol className="ion-text-end">
-                <IonButton color="success" onClick={() => setShowGoalDef(true)}>
+                <IonButton color="success" onClick={() => setShowGoalDef(true)} className='goal-button' fill='clear'>
                   {puzzle.goal}
                 </IonButton>
               </IonCol>
@@ -132,9 +185,13 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
         </IonToolbar>
       </IonHeader>
 
-      <IonContent className="ion-padding">
+      <IonContent className="game-content">
+        // TEMP
+        <IonButton onClick={() => handlePick(puzzle.goal)}>cheat</IonButton>
+        // TEMP
+        
         {/* current word can tap it to go back */}
-        <IonButton size="large" onClick={handleBack} disabled={!canGoBack}>
+        <IonButton size="large" onClick={handleBack} disabled={!canGoBack} className='current-word'>
           {current}
         </IonButton>
         <br />
@@ -149,9 +206,11 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
         {won ? (
           <div>
             <h2>
-              You reached "{puzzle.goal}" in {hops} hops! (Par {puzzle.par})
+              {puzzle.start} to {puzzle.goal} in {hops} hops 
             </h2>
-            <IonButton routerLink="/home">Back to home</IonButton>
+            <IonButton className="home-button" onClick={goToWin}>
+              Home
+            </IonButton>
           </div>
         ) : (
           <div>
@@ -167,9 +226,9 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
       </IonContent>
 
       {/* path */}
-      <IonFooter>
-        <IonToolbar>
-          <p className="ion-padding-horizontal">{path.join(' → ')}</p>
+      <IonFooter className='game-footer'>
+        <IonToolbar  className='game-toolbar'>
+          <p className="path-text">{path.join(' → ')}</p>
         </IonToolbar>
       </IonFooter>
 

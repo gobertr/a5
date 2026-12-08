@@ -90,11 +90,11 @@ async function generatePuzzle(hops: number, random: () => number): Promise<Puzzl
 }
 
 // daitly mode
-export function getDailyPuzzle(): Promise<Puzzle> {
+export function getDailyPuzzle(difficulty: Difficulty): Promise<Puzzle> {
   const today = getTodayString();
+  const key = 'dailyPuzzle-' + difficulty;
 
-  // reuse if already made
-  const saved = localStorage.getItem('dailyPuzzle');
+  const saved = localStorage.getItem(key);
   if (saved) {
     const parsed = JSON.parse(saved);
     if (parsed.date === today) {
@@ -102,8 +102,8 @@ export function getDailyPuzzle(): Promise<Puzzle> {
     }
   }
 
-  return generatePuzzle(HOPS.medium, makeSeededRandom(today)).then((puzzle) => {
-    localStorage.setItem('dailyPuzzle', JSON.stringify({ date: today, puzzle: puzzle }));
+  return generatePuzzle(HOPS[difficulty], makeSeededRandom(today + difficulty)).then((puzzle) => {
+    localStorage.setItem(key, JSON.stringify({ date: today, puzzle: puzzle }));
     return puzzle;
   });
 }

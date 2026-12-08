@@ -80,8 +80,8 @@ const WordTile: React.FC<WordTileProps> = ({ word, isGoal, onPick }) => {
       onContextMenu={(e) => e.preventDefault()}
     >
       <IonButton
-        color={isGoal ? 'success' : 'primary'}
-        fill={isGoal ? 'solid' : 'outline'}
+        className='tile'
+        fill='outline'
         onClick={handleClick}
       >
         {word}

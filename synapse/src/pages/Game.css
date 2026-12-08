@@ -1,0 +1,89 @@
+.game-content {
+    --background: black;
+    --color: white;
+    text-align: center;
+}
+
+.game-header {
+    box-shadow: none;
+}
+.game-header::after {
+    display: none;
+}
+
+.game-toolbar {
+    --background: black;
+    --color: white;
+    --border-width: 0;
+}
+
+.game-grid {
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+.start-word {
+    font-size: 24px;
+    color: #ff8a3d;
+}
+
+.goal-button {
+    --color: #ff4d5e;
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: none;
+}
+
+.currentword {
+    font-size: 56px;
+    font-weight: bold;
+    margin-top: 24px;
+    margin-bottom: 4px;
+}
+
+.definition {
+    display: block;
+    font-size: 16px;
+    color: #cfc6c4;
+    margin-bottom: 24px;
+}
+
+.group-title {
+    font-size: 18px;
+    color: #cfc6c4;
+    margin: 24px 0 8px;
+}
+
+.tile {
+    --background: #ff8a3d;
+    --color: black;
+    --border-width: 0;
+    --border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: none;
+}
+
+.home-button {
+    --background: #ff8a3d;
+    --color: black;
+    --border-radius: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: none;
+}
+
+.game-footer {
+    box-shadow: none;
+}
+.game-footer::before {
+    display: none;
+}
+
+.path-text {
+    font-size: 16px;
+    color: #cfc6c4;
+    text-align: center;
+    margin: 0;
+    padding-bottom: 24px;
+}
