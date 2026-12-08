@@ -1,7 +1,5 @@
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonLoading } from '@ionic/react';
 
-import ExploreContainer from '../components/ExploreContainer';
-
 import { useState } from 'react';
 import './Home.css';
 
@@ -19,22 +17,23 @@ function Home() {
   const navigate = useNavigate();
 
   function startDaily() {
-    //setLoading(true);
-    getDailyPuzzle().then((puzzle) => {
-      navigate('/game', { state: { puzzle: puzzle } });
-    }).catch(() => setLoading(false));
+    setLoading(true);
+    getDailyPuzzle()
+      .then((puzzle) => {navigate('/game', { state: { puzzle: puzzle } });})
+      .catch((err) => console.error('Daily puzzle failed', err))
+      .finally(() => setLoading(false));
   }
 
 function startRandom() {
-  //setLoading(true);
+  setLoading(true);
   let mode = difficulty;
   if (mode === 'normal') {
     mode = 'medium';
   }
-  getUnlimitedPuzzle(mode as Difficulty).then((puzzle) => {
-    navigate('/game', { state: { puzzle: puzzle } });
-  }).catch(() => setLoading(false));
-  
+  getUnlimitedPuzzle(mode as Difficulty)
+    .then((puzzle) => {navigate('/game', { state: { puzzle: puzzle } });})
+    .catch((err) => console.error('Random puzzle failed', err))
+    .finally(() => setLoading(false));
 }
 
   return(
