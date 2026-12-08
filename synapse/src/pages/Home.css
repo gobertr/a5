@@ -7,35 +7,31 @@
     color: white;
 }
 
-.screen.easy {
-    color: linear-gradient(black, #074f13);
-}
+.screen.easy { background: linear-gradient(to right, #04320b 0%, #000f04 25%, black 50%, #000f04 75%, #04320b 100%); }
 
-.screen.normal {
-    color: linear-gradient(black, #4f3907);
-}
+.screen.normal { background: linear-gradient(to right, #322304 0%, #0f0a00 25%, black 50%, #0f0a00 75%, #322304 100%); }
 
-.screen.hard {
-    color: linear-gradient(black, #4f070b);
-}
+.screen.hard { background: linear-gradient(to right, #310406 0%, #120000 25%, black 50%, #120000 75%, #310406 100%); }
 
 .top {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    max-width: 430px;
 }
 
 .number {
-    color: #000000;
+    color: #ffffff;
+    font-size: 30px;
 }
 
-.smalllogo {
-    font-size: larger;
+.small-logo {
+    font-size: 30px;
 }
 
-
-.biglogo {
-    font-size: large;
+.big-logo {
+    font-size: 70px;
 }
 
 .orange-text {
@@ -51,28 +47,58 @@
 }
 
 .tagline {
-
+    font-size: 24px;
+    color: white;
 }
 
 .label {
-
+    font-size: 40px;
+    color: white;
 }
 
 .words {
-
+    font-size: 50px;
+    color: white;
 }
 
 .bignumber {
-
+    font-size: 150px;
+    color: white;
 }
 
 .hops {
-
+    font-size: 30px;
+    color: white;
 }
 
 .time {
-
+    font-size: 60px;
+    color: white;
 }
+
+.difficulty-pill {
+    display: flex;
+    width: 250px;
+    background: #000000b0;
+    border-radius: 50px;
+}
+
+.choice {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: none;
+    border: none;
+    border-radius: 50px;
+}
+
+.easy .selected { background: #3dba4e; }
+
+.normal .selected { background: #c18a1a;}
+
+.hard .selected { background: #b3302b; }
 
 .bottom {
     display: flex;
@@ -81,6 +107,29 @@
     align-items: center;
 }
 
-.diffculty-pill {
+.playbutton {
+    width: 250px;
+    padding: 18px;
+    margin-bottom: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: black;
+    background: orange;
+    border-radius: 15px;
+}
 
+.randombutton {
+    width: 250px;
+    padding: 18px;
+    margin-bottom: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+    border: 5px solid orange;
+    border-radius: 15px;
+    background: #ffffff20;
+}
+
+.hidden {
+    visibility: hidden;
 }

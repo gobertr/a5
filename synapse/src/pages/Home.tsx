@@ -14,26 +14,50 @@ function Home() {
       <IonContent>
         <div className={'screen ' + difficulty}>
           <div className='top'>
-            {played ? ("") : (<div></div>)}
-            <span className="orange">SY</span>
-            <span className="red">NAPSE</span>
-
+            {played ? (
+              <div className='small-logo'>
+              <span className="orange-text">SY</span>
+              <span className="red-text">NAPSE</span>
+            </div>
+            ) : (<div></div>)}
             <div className='number'>#?</div>
           </div>
 
-          {played ? ( <div className="middle"> results </div> ) : ( <div className="middle"> title </div> )}
+          {played ? ( 
+            <div className="middle">
+              <div className="label">Today's results:</div>
+              <div className="words">
+                <span className="orange-text">START</span>
+                <span> to </span>
+                <span className="red-text">END</span>
+              </div>
+              <div className="bignumber">?</div>
+              <div className="hops">hops</div>
+              <div className="label">Time elapsed:</div>
+              <div className="time">00:00.00</div>
+            </div>
+          ) : ( 
+            <div className="middle">
+              <div className="big-logo">
+                <span className="orange-text">SY</span>
+                <span className="red-text">NAPSE</span>
+              </div>
+              <div className="tagline">the synonym-hopping game</div>
+            </div>
+ )}
 
-          {played ? ( <div className="playbutton hidden">Play</div> ) : ( <button onClick={() => setPlayed(true)}>Play</button> )}
+          <div className='bottom'>
+            {played ? ( <div className="playbutton hidden">Play</div> ) : ( <button className="playbutton" onClick={() => setPlayed(true)} >Play</button> )}
 
-          <button className="randombutton">Random Game</button>
+            <button className="randombutton"  onClick={() => setPlayed(!played)}>Random Game</button>
 
-          <div className='difficulty_pill'>
-            <button className={difficulty === 'easy' ? 'choice selected' : 'choice'} onClick={() => setDifficulty('easy')}></button>
-            <button className={difficulty === 'normal' ? 'choice selected' : 'choice' }onClick={() => setDifficulty('normal')}></button>
-            <button className={difficulty === 'hard' ? 'choice selected' : 'choice' } onClick={() => setDifficulty('hard')}></button>
+            <div className='difficulty-pill'>
+              <button className={difficulty === 'easy' ? 'choice selected' : 'choice'} onClick={() => setDifficulty('easy')}>Easy</button>
+              <button className={difficulty === 'normal' ? 'choice selected' : 'choice' }onClick={() => setDifficulty('normal')}>Normal</button>
+              <button className={difficulty === 'hard' ? 'choice selected' : 'choice' } onClick={() => setDifficulty('hard')}>Hard</button>
+            </div>
+
           </div>
-
-          
         </div>
       </IonContent>
     </IonPage>
