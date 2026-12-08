@@ -67,7 +67,7 @@ function startRandom() {
 
   return(
     <IonPage>
-      <IonContent>
+      <IonContent className="home-content">
         <div className={'screen ' + difficulty}>
           <div className='top'>
             <div></div>

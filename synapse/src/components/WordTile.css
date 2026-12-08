@@ -1,20 +1,39 @@
 .word-tile {
   position: relative;
   display: inline-block;
-  -webkit-touch-callout: none; /* stops the phone long press menu */
+  -webkit-touch-callout: none;
   user-select: none;
 }
 
+.tile {
+  --background: #ff8a3d;
+  --color: black;
+  --border-width: 0;
+  --border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: none;
+}
+
+.tile.goal-tile {
+  --border-width: 4px;
+  --border-style: solid;
+  --border-color: #ff4d5e;
+}
+
 .word-tile-popup {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  z-index: 10;
-  width: 220px;
-  padding: 8px;
-  border-radius: 6px;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+  width: min(320px, 90vw);
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #666;
   background: #222;
   color: #fff;
-  font-size: 12px;
-  pointer-events: none; /* the popup never blocks taps */
+  font-size: 14px;
+  text-align: left;
+  pointer-events: none;
 }

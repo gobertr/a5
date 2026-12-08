@@ -1,7 +1,16 @@
 .game-content {
     --background: black;
     --color: white;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 8px;
+    --padding-bottom: 16px;
     text-align: center;
+}
+
+.game-body {
+    max-width: 700px;
+    margin: 0 auto;
 }
 
 .game-header {
@@ -22,23 +31,34 @@
     margin: 0 auto;
 }
 
+
 .start-word {
-    font-size: 24px;
+    font-size: clamp(16px, 5vw, 24px);
     color: #ff8a3d;
+    overflow-wrap: anywhere;
 }
 
 .goal-button {
     --color: #ff4d5e;
-    font-size: 24px;
+    font-size: clamp(16px, 5vw, 24px);
     font-weight: bold;
     text-transform: none;
+    height: auto;
+    min-height: 2.8em;
+    overflow-wrap: anywhere;
 }
 
-.currentword {
-    font-size: 56px;
-    font-weight: bold;
-    margin-top: 24px;
+.tile.current-word {
+    font-size: clamp(22px, 7vw, 32px);
+    height: auto; 
+    min-height: 2.4em;
+    margin-top: 16px;
     margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.tile.current-word.button-disabled {
+    opacity: 1;
 }
 
 .definition {
@@ -80,10 +100,14 @@
     display: none;
 }
 
-.path-text {
+/* one line that scrolls sideways */
+.path-strip {
+    width: 100%;
+    white-space: nowrap;
+    overflow-x: auto;
+    text-align: left;
     font-size: 16px;
     color: #cfc6c4;
-    text-align: center;
-    margin: 0;
-    padding-bottom: 24px;
+    padding: 8px 16px 24px;
+    scrollbar-width: thin;
 }

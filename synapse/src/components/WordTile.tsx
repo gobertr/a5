@@ -12,7 +12,7 @@ interface WordTileProps {
 const WordTile: React.FC<WordTileProps> = ({ word, isGoal, onPick }) => {
   const [showDef, setShowDef] = useState<boolean>(false);
   const [definition, setDefinition] = useState<string>('');
-  const holdTimer = useRef<number | null>(null);   
+  const holdTimer = useRef<number | null>(null);
   const wasLongPress = useRef<boolean>(false);
 
   // show the popup
@@ -80,8 +80,7 @@ const WordTile: React.FC<WordTileProps> = ({ word, isGoal, onPick }) => {
       onContextMenu={(e) => e.preventDefault()}
     >
       <IonButton
-        className='tile'
-        fill='outline'
+        className={isGoal ? 'tile goal-tile' : 'tile'}
         onClick={handleClick}
       >
         {word}

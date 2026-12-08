@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
   IonAlert,
@@ -41,13 +41,21 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
 
   const [endTime, setEndTime] = useState(0);
 
-useEffect(() => {
-  if (won) {
-    setEndTime(Date.now());
-  }
-}, [won]);
+  // the scrolling path strip in the footer
+  const pathRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (won) {
+      setEndTime(Date.now());
+    }
+  }, [won]);
 
+  // keep the newest word in view as the path grows
+  useEffect(() => {
+    if (pathRef.current) {
+      pathRef.current.scrollLeft = pathRef.current.scrollWidth;
+    }
+  }, [path]);
 
   // load word definition
   useEffect(() => {
@@ -111,7 +119,7 @@ useEffect(() => {
     const sorted = [...words].sort();
     return (
       <div>
-        <h3 className="grouptitle">{title}</h3>
+        <h3 className="group-title">{title}</h3>
         {sorted.map((word) => (
           <WordTile
             key={word}
@@ -141,42 +149,47 @@ useEffect(() => {
   }
 
   function goToWin() {
-  let mode = 'normal';
-  if (puzzle.par === 3) {
-    mode = 'easy';
+    let mode = 'normal';
+    if (puzzle.par === 3) {
+      mode = 'easy';
+    }
+    if (puzzle.par === 7) {
+      mode = 'hard';
+    }
+    localStorage.setItem(
+      'result-' + mode,
+      JSON.stringify({
+        date: new Date().toDateString(),
+        start: puzzle.start,
+        goal: puzzle.goal,
+        hops: hops,
+        goalText: goalText,
+        time: formatTime(endTime - startTime),
+      })
+    );
+    navigate('/home', { replace: true });
   }
-  if (puzzle.par === 7) {
-    mode = 'hard';
-  }
-  localStorage.setItem(
-    'result-' + mode,
-    JSON.stringify({
-      date: new Date().toDateString(),
-      start: puzzle.start,
-      goal: puzzle.goal,
-      hops: hops,
-      goalText: goalText,
-      time: formatTime(endTime - startTime),
-    })
-  );
-  navigate('/home', { replace: true });
-}
 
   return (
     <IonPage>
       {/* top hud */}
-      <IonHeader className='game-header'>
-        <IonToolbar className='game-toolbar'>
-          <IonGrid className='game-grid'>
+      <IonHeader className="game-header">
+        <IonToolbar className="game-toolbar">
+          <IonGrid className="game-grid">
             <IonRow className="ion-align-items-center">
-              <IonCol>
-                <strong className="startword">{puzzle.start}</strong>
+              <IonCol className="ion-text-start">
+                <strong className="start-word">{puzzle.start}</strong>
               </IonCol>
-              <IonCol className="ion-text-center">
+              <IonCol size="auto" className="ion-text-center">
                 to
               </IonCol>
               <IonCol className="ion-text-end">
-                <IonButton color="success" onClick={() => setShowGoalDef(true)} className='goal-button' fill='clear'>
+                <IonButton
+                  color="success"
+                  onClick={() => setShowGoalDef(true)}
+                  className="goal-button ion-text-wrap"
+                  fill="clear"
+                >
                   {puzzle.goal}
                 </IonButton>
               </IonCol>
@@ -186,49 +199,52 @@ useEffect(() => {
       </IonHeader>
 
       <IonContent className="game-content">
-        // TEMP
-        <IonButton onClick={() => handlePick(puzzle.goal)}>cheat</IonButton>
-        // TEMP
-        
-        {/* current word can tap it to go back */}
-        <IonButton size="large" onClick={handleBack} disabled={!canGoBack} className='current-word'>
-          {current}
-        </IonButton>
-        <br />
-        <small>{currentDef}</small>
-        {canGoBack && (
-          <p>
-            <small>Tap the word above to go back (counts as a hop).</small>
-          </p>
-        )}
+        <div className="game-body">
+          {/* current word can tap it to go back */}
+          <IonButton
+            onClick={handleBack}
+            disabled={!canGoBack}
+            className={(won ? 'tile goal-tile' : 'tile') + ' current-word ion-text-wrap'}
+          >
+            {current}
+          </IonButton>
+          <small className="definition">{currentDef}</small>
+          {canGoBack && (
+            <p>
+              <small>Tap the word above to go back (counts as a hop).</small>
+            </p>
+          )}
 
-        {/* win message or synonym grid */}
-        {won ? (
-          <div>
-            <h2>
-              {puzzle.start} to {puzzle.goal} in {hops} hops 
-            </h2>
-            <IonButton className="home-button" onClick={goToWin}>
-              Home
-            </IonButton>
-          </div>
-        ) : (
-          <div>
-            {loading && <IonSpinner />}
-            {!loading && options.length === 0 && (
-              <p>No options for this word. Tap the word above to go back.</p>
-            )}
-            {options.length > 0 && renderGroup('Closest Match', closeWords)}
-            {options.length > 0 && renderGroup('Farther Match', fartherWords)}
-            {options.length > 0 && renderGroup('Super Far Match', superFarWords)}
-          </div>
-        )}
+          {/* win message or synonym grid */}
+          {won ? (
+            <div>
+              <h2>
+                {puzzle.start} to {puzzle.goal} in {hops} hops
+              </h2>
+              <IonButton className="home-button" onClick={goToWin}>
+                Home
+              </IonButton>
+            </div>
+          ) : (
+            <div>
+              {loading && <IonSpinner />}
+              {!loading && options.length === 0 && (
+                <p>No options for this word. Tap the word above to go back.</p>
+              )}
+              {options.length > 0 && renderGroup('Closest Match', closeWords)}
+              {options.length > 0 && renderGroup('Farther Match', fartherWords)}
+              {options.length > 0 && renderGroup('Super Far Match', superFarWords)}
+            </div>
+          )}
+        </div>
       </IonContent>
 
       {/* path */}
-      <IonFooter className='game-footer'>
-        <IonToolbar  className='game-toolbar'>
-          <p className="path-text">{path.join(' → ')}</p>
+      <IonFooter className="game-footer">
+        <IonToolbar className="game-toolbar">
+          <div className="path-strip" ref={pathRef}>
+            {path.join(' → ')}
+          </div>
         </IonToolbar>
       </IonFooter>
 
