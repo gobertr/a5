@@ -16,10 +16,10 @@ import {
 import type { Puzzle } from '../services/puzzle';
 import { getNextWords, getDefinitions } from '../services/datamuse';
 
-// ---------- The actual game board ----------
+// game board
 const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
-  const [path, setPath] = useState<string[]>([puzzle.start]); // words hopped through
-  const [options, setOptions] = useState<string[]>([]);       // tappable synonyms
+  const [path, setPath] = useState<string[]>([puzzle.start]);
+  const [options, setOptions] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [currentDef, setCurrentDef] = useState<string>('');
   const [goalDef, setGoalDef] = useState<string>('');
@@ -29,16 +29,16 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
   const hops = path.length - 1;
   const won = current === puzzle.goal;
 
-  // Load the goal word's definition once
+  // load word definition
   useEffect(() => {
     getDefinitions(puzzle.goal)
       .then((defs) => setGoalDef(defs.length > 0 ? defs[0] : 'No definition available.'))
       .catch(() => setGoalDef('No definition available.'));
   }, [puzzle.goal]);
 
-  // Every time the current word changes, load its definition and its synonyms
+  // every time the current word changes, load its definition and its synonyms
   useEffect(() => {
-    let cancelled = false; // ignores late responses if the player taps Undo quickly
+    let cancelled = false;
 
     setCurrentDef('');
     getDefinitions(current)
@@ -69,22 +69,15 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
     setPath([...path, word]);
   }
 
-  function handleUndo() {
-    if (path.length > 1) {
-      setPath(path.slice(0, -1));
-    }
-  }
-
-  // Splits the list into thirds. Datamuse returns synonyms strongest first,
-  // so position in the list is our "closeness".
+  // splits the list into thirds for closeness
   const size = Math.ceil(options.length / 3);
   const closeWords = options.slice(0, size);
   const fartherWords = options.slice(size, size * 2);
   const superFarWords = options.slice(size * 2);
 
-  // One group of tiles, sorted A-Z
+  // sorted group of tiles
   function renderGroup(title: string, words: string[]) {
-    // [...words] makes a copy so we don't reorder the cached list
+    // make a copy
     const sorted = [...words].sort();
     return (
       <div>
@@ -119,9 +112,6 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
               <IonCol className="ion-text-center">
                 Hops {hops} / Par {puzzle.par}
                 <br />
-                <IonButton size="small" onClick={handleUndo} disabled={path.length <= 1}>
-                  Undo
-                </IonButton>
               </IonCol>
               <IonCol className="ion-text-end">
                 <IonButton color="success" onClick={() => setShowGoalDef(true)}>
@@ -134,11 +124,11 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
       </IonHeader>
 
       <IonContent className="ion-padding">
-        {/* Current word header */}
+        {/* current word */}
         <h1>{current}</h1>
         <small>{currentDef}</small>
 
-        {/* Win message, or the synonym grid */}
+        {/* win message or synonym grid */}
         {won ? (
           <div>
             <h2>
@@ -157,14 +147,14 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
         )}
       </IonContent>
 
-      {/* Path strip */}
+      {/* path */}
       <IonFooter>
         <IonToolbar>
           <p className="ion-padding-horizontal">{path.join(' → ')}</p>
         </IonToolbar>
       </IonFooter>
 
-      {/* Goal definition popup */}
+      {/* goal definition */}
       <IonAlert
         isOpen={showGoalDef}
         onDidDismiss={() => setShowGoalDef(false)}
