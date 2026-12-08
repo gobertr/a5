@@ -1,7 +1,5 @@
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonLoading, useIonViewWillEnter } from '@ionic/react';
 
-import ExploreContainer from '../components/ExploreContainer';
-
 import { useState } from 'react';
 import './Home.css';
 
@@ -77,7 +75,7 @@ function startRandom() {
                 <span className="red-text">NAPSE</span>
               </div>
             ) : (<div></div>)}
-            <div className='number'>#?</div>
+            <div className='number'>#1</div>
           </div>
 
           {result ? ( 
