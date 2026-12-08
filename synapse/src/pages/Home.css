@@ -7,9 +7,9 @@
     color: white;
 }
 
-.screen.easy { background: linear-gradient(to right, #04320b 0%, #000f04 25%, black 50%, #000f04 75%, #04320b 100%); }
+.screen.easy { background: linear-gradient(to right, #04320b 0%, #000b03 25%, black 50%, #000b03 75%, #04320b 100%); }
 
-.screen.normal { background: linear-gradient(to right, #322304 0%, #0f0a00 25%, black 50%, #0f0a00 75%, #322304 100%); }
+.screen.normal { background: linear-gradient(to right, #322304 0%, #0c0800 25%, black 50%, #0c0800 75%, #322304 100%); }
 
 .screen.hard { background: linear-gradient(to right, #310406 0%, #120000 25%, black 50%, #120000 75%, #310406 100%); }
 
@@ -35,11 +35,11 @@
 }
 
 .orange-text {
-    color: #b44800;
+    color: #d06d2b;
 }
 
 .red-text {
-    color: #76131d;
+    color: #971b28;
 }
 
 .middle {

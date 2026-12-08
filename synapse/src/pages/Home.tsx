@@ -1,24 +1,53 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonLoading } from '@ionic/react';
 
 import ExploreContainer from '../components/ExploreContainer';
 
 import { useState } from 'react';
 import './Home.css';
 
+import { useNavigate } from 'react-router-dom';
+
+import { getDailyPuzzle, getUnlimitedPuzzle } from '../services/puzzle';
+import type { Difficulty } from '../services/puzzle';
+
 function Home() {
   const [difficulty, setDifficulty] = useState('easy');
+
   const [played, setPlayed] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+
+  function startDaily() {
+    setLoading(true);
+    getDailyPuzzle().then((puzzle) => {
+      navigate('/game', { state: { puzzle: puzzle } });
+    }).catch(() => setLoading(false));
+
+  function startRandom() {
+    setLoading(true);
+    let mode = difficulty;
+    if (mode === 'normal') {
+      mode = 'medium';
+    }
+    getUnlimitedPuzzle(mode as Difficulty).then((puzzle) => {
+      navigate('/game', { state: { puzzle: puzzle } });
+    }).catch(() => setLoading(false));
+    
+  }
+}
 
   return(
     <IonPage>
       <IonContent>
         <div className={'screen ' + difficulty}>
           <div className='top'>
+            <div></div>
             {played ? (
               <div className='small-logo'>
-              <span className="orange-text">SY</span>
-              <span className="red-text">NAPSE</span>
-            </div>
+                <span className="orange-text">SY</span>
+                <span className="red-text">NAPSE</span>
+              </div>
             ) : (<div></div>)}
             <div className='number'>#?</div>
           </div>
@@ -44,12 +73,12 @@ function Home() {
               </div>
               <div className="tagline">the synonym-hopping game</div>
             </div>
- )}
+          )}
 
           <div className='bottom'>
-            {played ? ( <div className="playbutton hidden">Play</div> ) : ( <button className="playbutton" onClick={() => setPlayed(true)} >Play</button> )}
+            {played ? ( <div className="playbutton hidden">Play</div> ) : ( <button className="playbutton" onClick={startDaily} disabled={loading}>Play</button> )}
 
-            <button className="randombutton"  onClick={() => setPlayed(!played)}>Random Game</button>
+            <button className="randombutton"  onClick={startDaily} disabled={loading}>Random Game</button>
 
             <div className='difficulty-pill'>
               <button className={difficulty === 'easy' ? 'choice selected' : 'choice'} onClick={() => setDifficulty('easy')}>Easy</button>
@@ -60,6 +89,7 @@ function Home() {
           </div>
         </div>
       </IonContent>
+      <IonLoading isOpen={loading} message="Loading..." />
     </IonPage>
   )
 }
