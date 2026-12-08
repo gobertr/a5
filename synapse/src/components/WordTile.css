@@ -1,0 +1,20 @@
+.word-tile {
+  position: relative;
+  display: inline-block;
+  -webkit-touch-callout: none; /* stops the phone long press menu */
+  user-select: none;
+}
+
+.word-tile-popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  width: 220px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  font-size: 12px;
+  pointer-events: none; /* the popup never blocks taps */
+}

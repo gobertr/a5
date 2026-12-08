@@ -15,10 +15,14 @@ import {
 } from '@ionic/react';
 import type { Puzzle } from '../services/puzzle';
 import { getNextWords, getDefinitions } from '../services/datamuse';
+import WordTile from '../components/WordTile';
 
 // game board
 const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
+  // every word visited in order
   const [path, setPath] = useState<string[]>([puzzle.start]);
+  // words we can step back through
+  const [trail, setTrail] = useState<string[]>([puzzle.start]);
   const [options, setOptions] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [currentDef, setCurrentDef] = useState<string>('');
@@ -28,6 +32,7 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
   const current = path[path.length - 1];
   const hops = path.length - 1;
   const won = current === puzzle.goal;
+  const canGoBack = trail.length > 1 && !won;
 
   // load word definition
   useEffect(() => {
@@ -65,8 +70,18 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
     };
   }, [current, puzzle.goal]);
 
+  // picking a synonym
   function handlePick(word: string) {
     setPath([...path, word]);
+    setTrail([...trail, word]);
+  }
+
+  // tapping the header word
+  function handleBack() {
+    if (!canGoBack) return;
+    const newTrail = trail.slice(0, -1);
+    setTrail(newTrail);
+    setPath([...path, newTrail[newTrail.length - 1]]);
   }
 
   // splits the list into thirds for closeness
@@ -82,26 +97,21 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
     return (
       <div>
         <h3>{title}</h3>
-        {sorted.map((word) => {
-          const isGoal = word === puzzle.goal;
-          return (
-            <IonButton
-              key={word}
-              color={isGoal ? 'success' : 'primary'}
-              fill={isGoal ? 'solid' : 'outline'}
-              onClick={() => handlePick(word)}
-            >
-              {word}
-            </IonButton>
-          );
-        })}
+        {sorted.map((word) => (
+          <WordTile
+            key={word}
+            word={word}
+            isGoal={word === puzzle.goal}
+            onPick={handlePick}
+          />
+        ))}
       </div>
     );
   }
 
   return (
     <IonPage>
-      {/* Top HUD (the header stays pinned) */}
+      {/* top hud */}
       <IonHeader>
         <IonToolbar>
           <IonGrid>
@@ -111,7 +121,6 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
               </IonCol>
               <IonCol className="ion-text-center">
                 Hops {hops} / Par {puzzle.par}
-                <br />
               </IonCol>
               <IonCol className="ion-text-end">
                 <IonButton color="success" onClick={() => setShowGoalDef(true)}>
@@ -124,9 +133,17 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
       </IonHeader>
 
       <IonContent className="ion-padding">
-        {/* current word */}
-        <h1>{current}</h1>
+        {/* current word can tap it to go back */}
+        <IonButton size="large" onClick={handleBack} disabled={!canGoBack}>
+          {current}
+        </IonButton>
+        <br />
         <small>{currentDef}</small>
+        {canGoBack && (
+          <p>
+            <small>Tap the word above to go back (counts as a hop).</small>
+          </p>
+        )}
 
         {/* win message or synonym grid */}
         {won ? (
@@ -139,7 +156,9 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
         ) : (
           <div>
             {loading && <IonSpinner />}
-            {!loading && options.length === 0 && <p>No options. Press Undo.</p>}
+            {!loading && options.length === 0 && (
+              <p>No options for this word. Tap the word above to go back.</p>
+            )}
             {options.length > 0 && renderGroup('Closest Match', closeWords)}
             {options.length > 0 && renderGroup('Farther Match', fartherWords)}
             {options.length > 0 && renderGroup('Super Far Match', superFarWords)}
@@ -166,12 +185,12 @@ const GameBoard: React.FC<{ puzzle: Puzzle }> = ({ puzzle }) => {
   );
 };
 
-// ---------- Wrapper: grabs the puzzle that Home passed in ----------
+// grabs the puzzle from home
 const Game: React.FC = () => {
   const location = useLocation();
   const puzzle = (location.state as { puzzle?: Puzzle } | null)?.puzzle;
 
-  // If someone opens /game directly (or refreshes), there's no puzzle, so go home
+  // If someone opens /game directly go home
   if (!puzzle) {
     return <Navigate to="/home" replace />;
   }

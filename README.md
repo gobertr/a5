@@ -25,6 +25,7 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 * A3 spotify api hookup for reference
 * Ionic start docs (https://ionicframework.com/docs/cli/commands/start)
 * seedable random number generator found online (https://github.com/cprosche/mulberry32)
+* mdn pointers https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
 
